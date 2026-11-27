@@ -1,0 +1,41 @@
+/* Praznični sloj 2 · BOŽIĆ
+   Decoration only, the page stays the same: fir garland with lights along the top of the page
+   and the footer, baubles hanging over the bouquet photo, holly on the category tiles and
+   next to "Najprodavanije", a gold bow on "Mini buketi", light snow. */
+
+/* Fir garland (SVG drawn by holiday-v2.js) */
+.hd-garland { position: absolute; left: 0; right: 0; top: 0; height: 32px; z-index: 49; pointer-events: none; background-repeat: repeat-x; background-position: center top; background-size: auto 32px; }
+.hd-garland--footer { top: 14px; z-index: 2; }
+.footer .inner { z-index: 3; }
+
+/* Twinkling lights on the garland */
+.hd-lights { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+.hd-lights i { position: absolute; width: 9px; height: 9px; border-radius: 50%; animation: hd-twinkle 2.4s ease-in-out infinite; }
+@keyframes hd-twinkle { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .45; filter: brightness(.8); } }
+
+/* Baubles over the hero photo */
+.hd-baubles { position: absolute; top: 0; right: 7%; z-index: 2; display: flex; gap: 22px; pointer-events: none; }
+.hd-baubles span { display: block; transform-origin: top center; animation: hd-sway 4.5s ease-in-out infinite alternate; }
+.hd-baubles span:nth-child(2) { animation-delay: -1.2s; } .hd-baubles span:nth-child(3) { animation-delay: -2.4s; }
+.hd-baubles span:nth-child(4) { animation-delay: -.7s; } .hd-baubles span:nth-child(5) { animation-delay: -3s; }
+@keyframes hd-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+
+/* Holly / bow in the top right corner of each category tile */
+.hd-orn { position: absolute; top: 8px; right: 10px; width: 54px; height: 44px; z-index: 3; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.12)); }
+.tile-violet .hd-orn { width: 64px; height: 52px; top: 4px; right: 6px; }
+
+/* Holly next to the "Najprodavanije" heading */
+.section-head h2::after { content: ""; display: inline-block; width: 1.25em; height: .9em; margin-left: .3em; vertical-align: -.08em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 40'%3E%3Cpath d='M27 22C18 10 6 12 2 18c6 0 8 4 6 8 5-3 10-1 12 3 2-4 5-6 7-7z' fill='%232c6b44'/%3E%3Cpath d='M27 22c9-12 21-10 25-4-6 0-8 4-6 8-5-3-10-1-12 3-2-4-5-6-7-7z' fill='%231f5a37'/%3E%3Ccircle cx='24' cy='25' r='4.2' fill='%23c8264f'/%3E%3Ccircle cx='31' cy='26' r='4.2' fill='%23b3123e'/%3E%3Ccircle cx='27.5' cy='31' r='4.2' fill='%23d2335c'/%3E%3Ccircle cx='23' cy='23.6' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Light snow (holiday-v2.js) */
+.hd-snow { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.hd-snow i { position: absolute; top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px 1px rgba(160, 90, 200, .4); animation: hd-fall linear infinite; }
+@keyframes hd-fall { to { transform: translate3d(var(--dx, 30px), 105vh, 0); } }
+
+@media (max-width: 860px) {
+  .frame > .hd-garland { display: none; } /* the phone header sits at the very top: no room above the logo */
+  .hd-baubles { right: 4%; gap: 14px; transform: scale(.75); transform-origin: top right; }
+  .hd-orn { width: 44px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .hd-snow { display: none; } .hd-baubles span, .hd-lights i { animation: none; } }

@@ -1,0 +1,7 @@
+Praznične fotografije za prvi ekran početne strane (npr. napravljene u Higgsfield-u).
+
+Ime fajla = varijanta:
+  sneg.jpg   bozic.jpg   docek.jpg   zima.jpg
+Dok je ta varijanta uključena, fotografija zamenjuje assets/img/design/home-hero.jpg.
+Preporuka: isti kadar kao home-hero.jpg (oko 1540×1146 px, buket desno, svetla pozadina levo).
+Kad se praznični režim isključi, vraća se obična fotografija. Ništa ne treba brisati.

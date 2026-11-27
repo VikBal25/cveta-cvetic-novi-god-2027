@@ -1,0 +1,50 @@
+/* Praznični sloj 3 · DOČEK (Nova godina)
+   Decoration only, the page stays the same: gold string lights along the top, gold "2027"
+   balloons over the bouquet photo, confetti instead of petals, twinkling sparks in the hero,
+   gold shimmer on "Poruči buket" and glitter on "Mini buketi". */
+
+/* String lights (holiday-v3.js) */
+.hd-string { position: absolute; left: 0; right: 0; top: 0; height: 34px; z-index: 49; pointer-events: none; }
+.hd-string svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hd-string i { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 45% 45%; background: #ffe39a; box-shadow: 0 0 12px 4px rgba(255, 200, 90, .85), inset 0 -3px 0 rgba(200, 140, 40, .35); animation: hd-twinkle 2.2s ease-in-out infinite; }
+@keyframes hd-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Gold "2027" balloons over the photo */
+.hd-2027 { position: absolute; right: 5%; top: 140px; z-index: 2; width: 270px; pointer-events: none; animation: hd-float 5s ease-in-out infinite alternate; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 12px 16px rgba(110, 60, 10, .35)); }
+@keyframes hd-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-12px) rotate(2deg); } }
+
+/* Sparks canvas in the hero */
+.hd-sparks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* Petals become confetti */
+.hero .petal { width: 16px; height: 26px; border-radius: 3px; opacity: .95; filter: none; background: linear-gradient(135deg, #fff1c4, #d8b25a 60%, #b8892f); animation: hd-flutter 3.6s ease-in-out infinite alternate; }
+.hero .petal:nth-of-type(3n) { background: linear-gradient(135deg, #ffd0e0, #e5679a); }
+.hero .petal:nth-of-type(4n) { background: linear-gradient(135deg, #e3d0fa, #7b2cbf); width: 16px; height: 9px; }
+@keyframes hd-flutter { from { rotate: -25deg; } to { rotate: 35deg; } }
+
+/* Gold shimmer on the hero button */
+.btn-hero { position: relative; overflow: hidden; }
+.btn-hero::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 228, 150, .55), transparent); animation: hd-shine 3.2s ease-in-out infinite; }
+@keyframes hd-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+
+/* Glitter on the violet "Mini buketi" tile */
+.tile-violet::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .9;
+  background: radial-gradient(circle, #ffe39a 0 1.2px, transparent 1.8px) 0 0 / 26px 26px, radial-gradient(circle, #fff 0 1px, transparent 1.6px) 13px 9px / 34px 30px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%); mask-image: linear-gradient(200deg, #000 0%, transparent 55%); animation: hd-glitter 3s ease-in-out infinite alternate; }
+@keyframes hd-glitter { from { opacity: .45; } to { opacity: 1; } }
+
+/* Gold sparkle next to "Najprodavanije" */
+.section-head h2::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: .3em; vertical-align: .02em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1c.8 5.3 2.7 7.2 8 8-5.3.8-7.2 2.7-8 8-.8-5.3-2.7-7.2-8-8 5.3-.8 7.2-2.7 8-8z' fill='%23d8b25a'/%3E%3Cpath d='M19 15c.4 2.4 1.2 3.2 3.6 3.6-2.4.4-3.2 1.2-3.6 3.6-.4-2.4-1.2-3.2-3.6-3.6 2.4-.4 3.2-1.2 3.6-3.6z' fill='%23ee8fb2'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Footer: a little confetti */
+.footer::after { content: ""; position: absolute; inset: 40px 0 auto 0; height: 120px; z-index: 0; pointer-events: none; opacity: .7;
+  background: radial-gradient(circle, #d8b25a 0 2px, transparent 2.5px) 0 0 / 70px 40px, radial-gradient(circle, #ee8fb2 0 2px, transparent 2.5px) 30px 20px / 90px 50px, radial-gradient(circle, #9a5ee0 0 1.6px, transparent 2.2px) 50px 8px / 60px 46px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+
+@media (max-width: 860px) {
+  .hd-2027 { top: 14px; right: 22px; width: 136px; }
+  .hd-string { display: none; } /* the phone header sits at the very top: no room above the logo */
+}
+@media (prefers-reduced-motion: reduce) { .hd-string i, .hd-2027, .hero .petal, .btn-hero::after, .tile-violet::after { animation: none; } .hd-sparks { display: none; } }
