@@ -18,7 +18,8 @@ if ( $current && isset( $labels[ $current->slug ] ) ) {
 $shop_url = wc_get_page_permalink( 'shop' );
 $orderby  = isset( $_GET['orderby'] ) ? wc_clean( wp_unslash( $_GET['orderby'] ) ) : 'menu_order'; // phpcs:ignore
 ?>
-<section class="page-hero">
+<section class="page-hero shop-top">
+	<div class="bg" style="background-image:url(<?php echo cc_img( 'design/hero-blog.jpg' ); ?>)" aria-hidden="true"></div>
 	<?php echo cc_petals(); // phpcs:ignore ?>
 	<div class="container shop-hero">
 		<div>

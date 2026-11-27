@@ -760,3 +760,11 @@ textarea.input { min-height: 130px; resize: vertical; }
   .lang-switch--pill { width: 48px; height: 56px; border-radius: 17px; }
 }
 .nav > ul > li > a { white-space: nowrap; }
+
+/* Asortiman: soft flower photo behind the header, like the other pages; fades out towards the title and the category strip */
+.page-hero.shop-top .bg { position: absolute; inset: 0; z-index: 0; background: right top / cover no-repeat; opacity: .5; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%), linear-gradient(180deg, #000 60%, transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 45%), linear-gradient(180deg, #000 60%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.page-hero.shop-top .container { position: relative; z-index: 1; }
+@media (max-width: 860px) { .page-hero.shop-top .bg { opacity: .22; background-position: 70% top; } }
